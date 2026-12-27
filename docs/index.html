@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A simulation: a retry loop sends the same mail again and again. send-once asks first.">
+  <title>send-once: no answer is not a no</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/page.js"></script>
+</head>
+<body>
+<header>
+  <h1>No answer is not a no.</h1>
+  <p>On 25 December 2026, on slow internet, my mail command said "timeout", but Gmail had taken the mail. A retry
+    loop written by my AI agent put 41 extra copies in my own inbox.</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Controls">
+    <fieldset>
+      <legend>What goes wrong? <small>This is a simulation with a fake mailbox.</small></legend>
+      <div id="cases"></div>
+    </fieldset>
+    <div class="run">
+      <p>Simulated time <span id="clock">0:00</span></p>
+      <button id="again" type="button">Run again</button>
+    </div>
+  </section>
+
+  <p id="story"></p>
+  <noscript><p>This page needs JavaScript to run the simulation.</p></noscript>
+
+  <div class="lanes">
+    <section class="lane loop" aria-labelledby="loop-title">
+      <div class="top">
+        <h2 id="loop-title">Retry until it says OK</h2>
+        <p class="rule">A normal retry loop. No OK in 60 seconds? Wait 2 seconds and send again. 5 tries at most.</p>
+      </div>
+      <div class="inbox">
+        <h3>Inbox: <span id="loop-count">0 copies</span></h3>
+        <ul id="loop-inbox"></ul>
+      </div>
+      <div class="steps">
+        <h3>What the loop does</h3>
+        <ol id="loop-log"></ol>
+      </div>
+    </section>
+
+    <section class="lane once" aria-labelledby="once-title">
+      <div class="top">
+        <h2 id="once-title">send-once</h2>
+        <p class="rule">No OK? Ask the mailbox first. Only a clear no allows a new send. No answer? Ask a person.</p>
+      </div>
+      <div class="inbox">
+        <h3>Inbox: <span id="once-count">0 copies</span></h3>
+        <ul id="once-inbox"></ul>
+      </div>
+      <div class="steps">
+        <h3>What send-once does <small><b>word</b> = written in its ledger</small></h3>
+        <ol id="once-log"></ol>
+        <div id="person" hidden>
+          <p>You are the person now. Look in the send-once inbox. Is the mail there?</p>
+          <button id="arrived" type="button">It arrived</button>
+          <button id="not-arrived" type="button">It did not arrive</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="verdict" role="status" tabindex="-1"></p>
+  </div>
+</main>
+
+<footer>
+  <p>No mail is sent from this page, and the clock runs fast. The right side runs the real rule file of
+    the project: <a href="js/once.js">src/once.ts</a> (the link opens the copy this page runs, without the types).</p>
+  <p>Limits: it has not been used on real emails yet. A mail that comes later than the extra 10 seconds can still become a
+    second copy.</p>
+  <p>Self-made project by Mehmood Zafar, built with Claude Code.</p>
+</footer>
+
+<template id="envelope">
+  <li>
+    <svg viewBox="0 0 96 62" aria-hidden="true">
+      <rect x="1" y="1" width="94" height="60" rx="2"/>
+      <path d="M2 3l46 31L94 3"/>
+      <path d="M2 60l33-34M94 60L61 26"/>
+    </svg>
+    <span>Invoice 1042</span>
+    <time></time>
+  </li>
+</template>
+</body>
+</html>

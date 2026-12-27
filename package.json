@@ -1,0 +1,21 @@
+{
+  "name": "send-once",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stops an AI agent from sending the same email twice when the first try gave no clear answer.",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "bin": { "send-once": "src/cli.ts" },
+  "scripts": {
+    "demo": "node examples/demo.ts",
+    "test": "node --test --test-timeout=30000 \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "build:page": "node docs/build.ts",
+    "page": "node docs/serve.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
