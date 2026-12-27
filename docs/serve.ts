@@ -16,6 +16,7 @@ const TYPES: Record<string, string> = {
 export function fileFor(path: string): string | null {
   try {
     const name = decodeURIComponent(path.split('?')[0] ?? '');
+    if (name.includes('\\')) return null; // Windows reads it as a folder mark, Linux as a letter.
     const file = resolve(ROOT, `.${name.endsWith('/') ? `${name}index.html` : name}`);
     return file.startsWith(ROOT + sep) && extname(file) in TYPES ? file : null;
   } catch {
